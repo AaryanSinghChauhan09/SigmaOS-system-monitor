@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "SigmaOS-system-monitor"
+name = "sigmaos_system_monitor"
 version = "0.1.0"

@@ -95,6 +95,14 @@ impl SystemMonitor {
     pub fn get_event(&self, id: &str) -> Option<&Event> {
         self.events.get(id)
     }
+
+    pub fn list_monitors(&self) -> Vec<&Monitor> {
+        self.monitors.values().collect()
+    }
+
+    pub fn list_events(&self) -> Vec<&Event> {
+        self.events.values().collect()
+    }
 }
 
 #[cfg(test)]

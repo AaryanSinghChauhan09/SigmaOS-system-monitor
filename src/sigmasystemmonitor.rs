@@ -8,7 +8,7 @@ extern crate alloc;
 
 use alloc::{
     collections::BTreeMap,
-    string::{String, ToString},
+    string::String,
     vec::Vec,
 };
 

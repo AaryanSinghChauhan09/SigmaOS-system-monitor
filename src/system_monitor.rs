@@ -5,10 +5,8 @@
 
 
 extern crate alloc;
-use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicU32, Ordering};
 
 /// Process state
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -170,7 +168,7 @@ impl SystemMonitor {
     }
 
     /// Kill process
-    pub fn kill_process(&mut self, pid: u32, signal: i32) -> Result<(), &'static str> {
+    pub fn kill_process(&mut self, pid: u32, _signal: i32) -> Result<(), &'static str> {
         let process = self.processes.iter().find(|p| p.pid == pid);
         if process.is_none() {
             return Err("Process not found");
