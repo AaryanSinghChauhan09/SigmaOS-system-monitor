@@ -784,7 +784,7 @@ mod tests {
     fn test_get_cpu_usage_percent() {
         let sm = SystemMonitor::new();
         let usage = sm.get_cpu_usage_percent();
-        assert!(usage >= 0.0 && usage <= 100.0);
+        assert!((0.0..=100.0).contains(&usage));
     }
 
     #[test]
@@ -803,6 +803,6 @@ mod tests {
     fn test_get_memory_usage_percent() {
         let sm = SystemMonitor::new();
         let usage = sm.get_memory_usage_percent();
-        assert!(usage >= 0.0 && usage <= 100.0);
+        assert!((0.0..=100.0).contains(&usage));
     }
 }
