@@ -1,4 +1,4 @@
-use sigmaos_system_monitor::{SystemMonitor, Monitor, Event};
+use sigmaos_system_monitor::{Event, Monitor, SystemMonitor};
 use std::process;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -63,7 +63,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "add-event" => {
             if args.len() < 6 {
-                eprintln!("Usage: {} add-event <id> <subject> <detail> <timestamp>", args[0]);
+                eprintln!(
+                    "Usage: {} add-event <id> <subject> <detail> <timestamp>",
+                    args[0]
+                );
                 process::exit(1);
             }
             let timestamp: u64 = args[5].parse().unwrap_or(0);
@@ -81,7 +84,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let events = monitor.list_events();
             println!("Events: {}", events.len());
             for e in events {
-                println!("  {}: {} - {} (ts: {})", e.id, e.subject, e.detail, e.timestamp);
+                println!(
+                    "  {}: {} - {} (ts: {})",
+                    e.id, e.subject, e.detail, e.timestamp
+                );
             }
             Ok(())
         }

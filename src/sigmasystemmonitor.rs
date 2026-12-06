@@ -3,14 +3,9 @@
 //! Provides comprehensive system monitoring inspired by Linux system monitoring tools.
 //! Supports CPU, memory, disk, network, and temperature monitoring.
 
-
 extern crate alloc;
 
-use alloc::{
-    collections::BTreeMap,
-    string::String,
-    vec::Vec,
-};
+use alloc::{collections::BTreeMap, string::String, vec::Vec};
 
 /// CPU core
 #[derive(Debug, Clone)]
@@ -203,7 +198,8 @@ static SIGMASYSTEMMONITOR_INSTANCE: std::sync::OnceLock<std::sync::Mutex<SigmaSy
     std::sync::OnceLock::new();
 
 pub fn init_sigmasystemmonitor(core_count: u32) {
-    let _ = SIGMASYSTEMMONITOR_INSTANCE.set(std::sync::Mutex::new(SigmaSystemMonitor::new(core_count)));
+    let _ =
+        SIGMASYSTEMMONITOR_INSTANCE.set(std::sync::Mutex::new(SigmaSystemMonitor::new(core_count)));
 }
 
 pub fn get_sigmasystemmonitor() -> std::sync::MutexGuard<'static, SigmaSystemMonitor> {

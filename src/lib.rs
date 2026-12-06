@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-system-monitor: system monitor component model.
 //!
 //! Real implementation: monitors, events, validation, deterministic storage.
@@ -150,9 +150,19 @@ mod tests {
     #[test]
     fn test_event_validation() {
         let mut m = SystemMonitor::new("SystemMonitor");
-        let bad = Event { id: "e1".into(), subject: "".into(), detail: String::new(), timestamp: 0 };
+        let bad = Event {
+            id: "e1".into(),
+            subject: "".into(),
+            detail: String::new(),
+            timestamp: 0,
+        };
         assert!(m.add_event(bad).is_err());
-        let good = Event { id: "e1".into(), subject: "boot".into(), detail: String::new(), timestamp: 1 };
+        let good = Event {
+            id: "e1".into(),
+            subject: "boot".into(),
+            detail: String::new(),
+            timestamp: 1,
+        };
         m.add_event(good).unwrap();
         assert_eq!(m.event_count(), 1);
     }
