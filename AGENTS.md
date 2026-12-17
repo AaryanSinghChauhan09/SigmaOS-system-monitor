@@ -18,3 +18,7 @@ cargo fmt --check
 - Tests follow AAA pattern (Arrange-Act-Assert).
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 - Keep `README.md` (`## See Also`) and `COMPONENT.toml` up to date.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-system-monitor-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
