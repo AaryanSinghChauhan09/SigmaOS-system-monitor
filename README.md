@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `sigmasystemmonitor`
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-perf-monitor`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-perf-monitor. Repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
