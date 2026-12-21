@@ -4,7 +4,7 @@ System monitor for SigmaOS
 
 ## Component contract
 
-- **Provides:** sigmasystemmonitor
+- **Provides:** `sigmasystemmonitor`
 - **Maturity:** Implemented
 - **Language:** rust
 
